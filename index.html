@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Runza</title>
+    <link href="https://unpkg.com/@csstools/normalize.css" rel="stylesheet">
+    <link rel="stylesheet" href="./css/basic.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="./"><img src="./afbeeldingen/logo.png" alt="Runza logo"></a>
+                <ul>
+                    <li><a class="aanwezig" href="./">Home</a></li>
+                    <li><a href="./leermeer/">leer meer</a></li>
+                    <li><a href="./contact/">contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="home">
+            <video class="video-bg" autoplay muted loop src="./video/loper.mp4"></video>
+            <div class="text-video">
+                <h1>Runza</h1>
+                <a href="./leermeer/">Leer meer</a>
+            </div>
+        </section>
+<div id="popup">
+    <h2>Blijf op de hoogte.</h2>
+    <p>Schrijf je in voor onze nieuwsbrief.</p>
+    <a href="./contact/" id="popup-link">Inschrijven</a>
+    <button id="popup-close">Nee bedankt</button>
+  </div>
+        <section class="home">
+            <video class="video-bg" autoplay muted loop src="./video/stretchen.mp4"></video>
+            <div class="text-video">
+                <h2>U persoonlijke coach</h2>
+                <a href="./loopcoach/">Lees meer</a>
+            </div>
+        </section>
+
+        <section class="home">
+            <video class="video-bg" autoplay muted loop src="./video/boslopen.mp4"></video>
+            <div class="text-video">
+                <h2>Nieuwe routes</h2>
+                <a href="./routes/">Lees meer</a>
+            </div>
+        </section>
+
+        <section class="home">
+            <video class="video-bg" autoplay muted loop src="./video/challenges.mp4"></video>
+            <div class="text-video">
+                <h2>Wordt uitgedaagd</h2>
+                <a href="./challenges/">Lees meer</a>
+            </div>
+        </section>
+        <section class="home">
+            <video class="video-bg" autoplay muted loop src="./video/vrienden.mp4"></video>
+            <div class="text-video">
+                <h2>Samen met vrienden</h2>
+                <a href="./vrienden/">Lees meer</a>
+            </div>
+        </section>
+    </main>
+    <footer class="container">
+        <p>&copy; 2025 Obi Dhaenens - energietechnologie</p>
+    </footer>
+    <script>
+    // Cookie functies
+    function setCookie(name, value, days) {
+      const d = new Date();
+      d.setTime(d.getTime() + (days*24*60*60*1000));
+      document.cookie = `${name}=${value};expires=${d.toUTCString()};path=/`;
+    }
+
+    function getCookie(name) {
+      const cname = name + "=";
+      const decodedCookie = decodeURIComponent(document.cookie);
+      const ca = decodedCookie.split(';');
+      for(let i = 0; i < ca.length; i++) {
+        let c = ca[i].trim();
+        if (c.indexOf(cname) === 0) return c.substring(cname.length, c.length);
+      }
+      return "";
+    }
+
+    // Toon popup na 5 seconden als cookie niet bestaat
+    window.addEventListener('load', () => {
+      if (!getCookie('popupShown')) {
+        setTimeout(() => {
+          document.getElementById('popup').style.display = 'block';
+        }, 5000);
+      }
+    });
+
+    // Als gebruiker op link of knop klikt → cookie aanmaken
+    document.getElementById('popup-link').addEventListener('click', () => {
+      setCookie('popupShown', 'true', 30); // 30 dagen geldig
+    });
+
+    document.getElementById('popup-close').addEventListener('click', () => {
+      setCookie('popupShown', 'true', 30);
+      document.getElementById('popup').style.display = 'none';
+    });
+  </script>
+</body>
+
+</html>
